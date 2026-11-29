@@ -10,7 +10,7 @@ Use your [Seamless Messaging](https://seamless-messaging.eu) Inbox from Claude: 
 | `messaging-basics` skill | Rules Claude follows: workspace and sender selection, and draft → show → confirm → send. |
 | `reply-to-customer` skill | Finds the conversation, reads history and CRM context, and drafts a reply in the customer's language. |
 | `customer-brief` skill | Read-only summary of a customer before a call: deal, recent messages, open items, next step. |
-| `automation-rules` skill | For owners and admins: reads, creates and changes automation rules (follow-up sequences included) and business hours, always previewed and confirmed; new rules start switched off. Any member can start or stop a follow-up sequence in a conversation they work on, also previewed and confirmed. |
+| `automation-rules` skill | For owners and admins: reads, creates and changes automation rules (follow-up sequences and conditions on message, contact, conversation, time and Pipedrive fields included) and business hours, always previewed and confirmed; new rules start switched off. Any member can start or stop a follow-up sequence in a conversation they work on, also previewed and confirmed. |
 
 Supported channels: WhatsApp, Telegram and SMS (Twilio).
 
