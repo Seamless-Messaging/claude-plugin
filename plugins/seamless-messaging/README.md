@@ -17,11 +17,11 @@ Then run `/mcp`, choose `seamless-messaging`, select **Authenticate** and sign i
 - **`messaging-basics` skill**: how Claude picks the workspace and the sending number, and the draft, review, confirm, send flow.
 - **`reply-to-customer` skill**: finds the conversation, reads the history and CRM context, and drafts a reply in the customer's language.
 - **`customer-brief` skill**: a read-only summary of a customer before a call, with the deal, recent messages, open items and a suggested next step.
-- **`automation-rules` skill** (owners and admins): read, create, change, switch on or off and delete automation rules (away message, welcome, round robin, keyword to label) and edit business hours. Every change is previewed and confirmed, and new rules start switched off.
+- **`automation-rules` skill** (owners and admins): read, create, change, switch on or off and delete automation rules (away message, welcome, round robin, keyword to label, follow-up sequences) and edit business hours. Every change is previewed and confirmed, and new rules start switched off. Any member can start or stop a follow-up sequence for a conversation, also previewed and confirmed.
 
 ## How sending works
 
-Claude never sends on its own. It creates a draft, which also appears in your team's Inbox, shows you the recipient, channel, sending number and text, and sends only after you approve that exact text. Editing a draft invalidates earlier approvals.
+Claude never sends on its own. It creates a draft, which also appears in your team's Inbox, shows you the recipient, channel, sending number and text (and the follow-up sequence, if you asked for one), and sends only after you approve that exact text. Editing a draft invalidates earlier approvals.
 
 ## Data
 
