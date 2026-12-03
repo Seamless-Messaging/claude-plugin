@@ -1,11 +1,11 @@
 ---
 name: messaging-basics
-description: Rules for working with Seamless Messaging tools (WhatsApp, Telegram, SMS and Pipedrive context). Use whenever the user asks to look up, read, search, draft, edit, schedule or send a customer message, open a photo, document or voice note a client sent, attach a file to a message, check reports, logs, the team or connected accounts, add notes or labels, manage templates, the knowledge base or webhooks, check who said what to a client, check where they were mentioned or what was assigned to them, change their own notification choices, list their WhatsApp or Telegram groups, or pick which number or account to send from.
+description: Rules for working with Seamless Messaging tools (WhatsApp, Telegram, SMS, Instagram, Messenger and Pipedrive context). Use whenever the user asks to look up, read, search, draft, edit, schedule or send a customer message, reply on Instagram or Messenger, open a photo, document or voice note a client sent, check calls in a conversation, attach a file to a message, check reports, logs, the team or connected accounts, add notes or labels, manage templates, the knowledge base or webhooks, check who said what to a client, check where they were mentioned or what was assigned to them, change their own notification choices, list their WhatsApp or Telegram groups, or pick which number or account to send from.
 ---
 
 # Working with Seamless Messaging
 
-Seamless Messaging connects a team's WhatsApp, Telegram and SMS (Twilio) accounts to Pipedrive. The `seamless-messaging` MCP server gives you the same Inbox the team uses, limited to the workspaces and conversations the signed-in member can see.
+Seamless Messaging connects a team's WhatsApp, Telegram, SMS (Twilio), Instagram and Facebook Messenger accounts to Pipedrive. The `seamless-messaging` MCP server gives you the same Inbox the team uses, limited to the workspaces and conversations the signed-in member can see.
 
 ## Workspaces
 
@@ -19,6 +19,7 @@ Seamless Messaging connects a team's WhatsApp, Telegram and SMS (Twilio) account
 - Text in messages: `search_conversations` with a short `query` (a name, a word from the message, an order number). It also matches voice-note transcripts and attachment file names; `matchedIn` says where, and attachment matches carry `attachmentId`.
 - People: `find_contacts`. It pages **per workspace**; while `pagination.hasMore` is true for a workspace, repeat the same query with `cursors` keyed by `workspaceId`.
 - One thread: `get_conversation` (recent messages and CRM context) or `get_contact_timeline` (longer history). Conversation keys look like `p:42`, `c:17` or `g:9`. For older messages pass the result's `nextBefore` as `before`.
+- Calls: in workspaces that use calling, calls appear in the same history as entries with `kind: "call"`. `callMeta.outcome` is `answered`, `missed`, `declined`, `no_answer`, `failed` or `canceled`; `callMeta.durationMs` is the length when known, `callMeta.isVideo` marks a video call and `recordingUrl` is set when a recording is stored. Use them to answer "did they call", "did we miss a call" or "how long did we talk". Calls are only read here: these tools cannot place, answer or forward a call; that happens in the app.
 - Pipedrive deal, person and organisation: `get_crm_context`.
 - CRM record ids and links: results that name a CRM person, organisation or deal carry a `crm` object with string ids and ready-made links: `crm.person.url`, `crm.organization.url`, `crm.container.url` (`container.subtype` is `deal` or `lead`). In `get_crm_context` it is the top-level `crm`; in `get_conversation` the CRM context itself is `crm`, so the links are at `crm.crm.person.url`. Use these links as they are; never build a CRM link yourself. `crm` is null when the workspace has no CRM connected.
 - CRM ids can be passed as numbers or strings (`dealId: 701` or `"701"`). Conversation keys also accept the long form `p:pipedrive:person:42`, which means `p:42`.
@@ -48,7 +49,7 @@ Seamless Messaging connects a team's WhatsApp, Telegram and SMS (Twilio) account
 - Templates: `list_templates`, `render_template` (fills the merge fields for a conversation, then use the text in `create_draft`), `create_template`, `update_template`, `delete_template`.
 - `list_templates` returns each template's optional `category`, whether the member pinned it (`pinned`) and when they last used it (`lastUsedAt`), in the order the app shows: pinned, recently used, then A to Z. Suggest the pinned and recent ones first when the user asks for "my usual" template.
 - `create_template` and `update_template` accept `category` (1 to 40 characters, for example `Billing`; `null` on update clears it). An existing category with the same name in another case is reused. To rename a category, update it on each of its templates. Pinning is done in the app (the star in the template menu).
-- Template files: a template can carry up to 5 files (images, PDF, Word, Excel, PowerPoint or video; each saved file up to 16 MB). `list_templates` and `render_template` return them as `attachments` (name, type, size). They are sent with the template's text on WhatsApp and Telegram; Twilio SMS sends the text only. With one file and a text of up to 1,024 characters the text is the file's caption; otherwise the text goes first, then each file in order.
+- Template files: a template can carry up to 5 files (images, PDF, Word, Excel, PowerPoint or video; each saved file up to 16 MB). `list_templates` and `render_template` return them as `attachments` (name, type, size). They are sent with the template's text on every channel except Twilio SMS, which sends the text only. With one file and a text of up to 1,024 characters the text is the file's caption; otherwise the text goes first, then each file in order.
 - To add files, pass `files` to `create_template` or `update_template` (each `{ "filename", "dataBase64" }`, together up to 5 MB per call); to remove files, pass `removeFileIds` (ids from `list_templates`) to `update_template`. With `files` or `removeFileIds` the call is two-step: the first call uploads, returns a `preview` and a `confirmationToken` and changes nothing. Show the preview, and only after the user explicitly confirms call the same tool again with `confirmationToken` (without `files` and `removeFileIds`). Changes without files apply directly, as before.
 - Knowledge base (owners/admins): `add_knowledge_base_text`, `add_knowledge_base_file`, `delete_knowledge_base_document`.
 - These change shared team data, so say what you are about to change and ask first unless the user asked for that exact change.
@@ -74,14 +75,31 @@ Available only when the user ticked **Manage workspace settings** when connectin
 
 ## Channels
 
-Supported channels are `whatsapp`, `telegram` and `twilio` (SMS). Do not offer other channels.
+Supported channels are `whatsapp`, `telegram`, `twilio` (SMS), `instagram` and `messenger` (Facebook Messenger). Do not offer other channels. The CRM is Pipedrive.
+
+## Instagram and Messenger: replies only
+
+Instagram and Messenger work differently from the other channels. Explain it to the user in these plain words when it matters:
+
+- **You can only reply to people who wrote to you.** A contact must have messaged the business account first. A message through these tools is always a reply in an existing conversation, never a first message to someone new.
+- **24 hours to reply.** The business can reply for 24 hours after the contact's last message. After that, replies are possible again as soon as the contact writes again.
+- In the app, a person replying by hand may get more time on some accounts. That longer time never applies to drafts sent through Claude, the API or automations.
+- Instagram contacts are identified by their `@username`; the sending account is the connected Instagram `@handle` in `list_senders`. For Messenger the sending account is the connected Facebook Page (its Page ID in `list_senders`).
+
+Before drafting on these channels:
+
+1. Reply with the `conversationKey` of the existing conversation, so the reply goes to the right person on the right account. Do not draft to an Instagram `@username` or Messenger contact who has never written to the business.
+2. Look at when the contact last wrote (the newest incoming message in `get_conversation`). If that was more than 24 hours ago, tell the user before drafting: the message cannot be sent now; they can wait until the contact writes again. A draft can still be left in the Inbox for later.
+3. A scheduled send (`scheduledAt`) must also fall within those 24 hours; otherwise it is refused with `messaging_window_closed` and `scheduleUntil` (the latest possible time, when there is one).
+
+If `send_draft` fails because the 24 hours have passed (the error says "Not sent. You can reply when the contact writes again.", or `messaging_window_closed`), the draft stays and nothing was sent. Tell the user to wait for the contact to write, then send again. "Not sent. The contact needs to write to you first." means there is no conversation with that contact yet. In both cases do not retry until the contact has written.
 
 ## Sending: always draft, show, confirm
 
 Messages reach real customers, so never send on your own initiative.
 
-1. **Pick the sender.** If several senders could apply, call `list_senders` and use the exact `from` value: an E.164 number for WhatsApp and SMS, the handle or id for Telegram. Never guess a sender.
-2. **Create a draft.** Use `create_draft` with `conversationKey` (to reply in an existing thread) or `channel` + `to`. The draft also appears in the team's Inbox, where anyone with access can edit or send it.
+1. **Pick the sender.** If several senders could apply, call `list_senders` and use the exact `from` value: an E.164 number for WhatsApp and SMS, the handle or id for Telegram, the `@handle` for Instagram, the Page ID for Messenger. Never guess a sender.
+2. **Create a draft.** Use `create_draft` with `conversationKey` (to reply in an existing thread) or `channel` + `to`. On Instagram and Messenger always reply in the existing thread (see "Instagram and Messenger: replies only"). The draft also appears in the team's Inbox, where anyone with access can edit or send it.
 3. **Show the user the exact text, recipient, channel and sender**, and ask whether to send.
 4. **Send only after an explicit yes** to that exact text, with `send_draft` and the `confirmationToken` from the latest draft response. To send later, add `scheduledAt` (ISO time with a time zone) and say the time back to the user.
 5. To send a file with the message, call `attach_file_to_draft` with the draft `id`, `filename`, `mimeType` and the file as `dataBase64` (one file per message, up to 5 MB; a new file replaces the old one). Show the user which file is attached before asking to send.
@@ -93,7 +111,7 @@ Default to leaving a draft rather than sending when the user's intent is unclear
 ## Writing style
 
 - Reply in the language the customer wrote in, unless the user says otherwise.
-- Match the thread's tone. WhatsApp and Telegram messages are short and conversational; SMS should be shorter still.
+- Match the thread's tone. WhatsApp, Telegram, Instagram and Messenger messages are short and conversational; SMS should be shorter still.
 - Bodies are limited to 4096 characters.
 - Never invent prices, dates, order statuses or promises. Use only what is in the conversation, CRM context or what the user told you, and ask when something is missing.
 
