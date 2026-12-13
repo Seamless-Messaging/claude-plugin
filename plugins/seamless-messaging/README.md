@@ -1,6 +1,6 @@
 # Seamless Messaging
 
-Work with your [Seamless Messaging](https://seamless-messaging.eu) team inbox from Claude. Search WhatsApp, Telegram, SMS, Instagram and Messenger conversations, see the calls in a customer's history, open the photos, documents and voice notes customers send, read the Pipedrive context of a customer (with direct links to the person, organisation and deal), and prepare replies that you review before anything is sent.
+Work with your [Seamless Messaging](https://seamless-messaging.eu) team inbox from Claude. Search WhatsApp, Telegram, SMS, Instagram and Messenger conversations, see the calls in a customer's history, open the photos, documents and voice notes customers send, read the Pipedrive context of a customer (with direct links to the person, organisation and deal), see where an Instagram or Messenger conversation came from and the person's comments on your posts, and prepare replies (also to comments) that you review before anything is sent.
 
 ## Install in Claude Code
 
@@ -14,10 +14,10 @@ Then run `/mcp`, choose `seamless-messaging`, select **Authenticate** and sign i
 ## What it includes
 
 - **Seamless Messaging MCP server** (`https://seamless-messaging.eu/mcp`). You sign in with your Seamless Messaging account (OAuth with PKCE) and choose which workspaces Claude may use. Claude sees only those workspaces and only the conversations your role allows in the Inbox.
-- **`messaging-basics` skill**: how Claude picks the workspace and the sending number, the Instagram and Messenger reply rules, and the draft, review, confirm, send flow.
+- **`messaging-basics` skill**: how Claude picks the workspace and the sending number, the Instagram and Messenger reply rules, comment replies, template buttons and account profile settings, and the draft, review, confirm, send flow.
 - **`reply-to-customer` skill**: finds the conversation, reads the history and CRM context, and drafts a reply in the customer's language.
 - **`customer-brief` skill**: a read-only summary of a customer before a call, with the deal, recent messages, open items and a suggested next step.
-- **`automation-rules` skill** (owners and admins): read, create, change, switch on or off and delete automation rules (away message, welcome, round robin, keyword to label, follow-up sequences) and edit business hours. Every change is previewed and confirmed, and new rules start switched off. Any member can start or stop a follow-up sequence for a conversation, also previewed and confirmed.
+- **`automation-rules` skill** (owners and admins): read, create, change, switch on or off and delete automation rules (away message, welcome, round robin, keyword to label, follow-up sequences, wait for a reply, ask a question with choices or a phone number, automatic replies to comments on your posts) and edit business hours. Every change is previewed and confirmed, and new rules start switched off. Any member can start or stop a follow-up sequence for a conversation, also previewed and confirmed.
 
 ## How sending works
 
@@ -32,6 +32,8 @@ On Instagram and Facebook Messenger you can only reply to people who wrote to yo
 - Some accounts may allow a person replying by hand in the app more time. That longer time never applies to replies sent through Claude.
 
 If the 24 hours have passed, Claude tells you before drafting, and a send that comes too late is refused and nothing is sent. The draft stays in the Inbox, and you can send it once the contact writes again.
+
+Claude can also reply to a comment on your posts, publicly under the comment or privately (one message per comment, within 7 days). It shows you the comment and the exact reply first and sends only after you confirm. Owners and admins who allowed workspace administration can change an account's conversation starters, menu and comment settings, also previewed and confirmed.
 
 ## Data
 

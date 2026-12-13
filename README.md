@@ -1,16 +1,16 @@
 # Seamless Messaging for Claude
 
-Use your [Seamless Messaging](https://seamless-messaging.eu) Inbox from Claude: list and search WhatsApp, Telegram, SMS, Instagram and Messenger conversations with the Inbox filters and your saved views, open the photos, documents and voice notes customers send, see the calls in a conversation (answered or missed, and how long), read the Pipedrive context, reports and logs, see where you were mentioned or what was assigned to you, work through your team's queue and hand conversations to a team, block senders who should not reach your team, keep notes, labels and templates tidy (with template categories and files), set up automation rules such as away messages, follow-up sequences and business hours, start or stop a follow-up for a conversation, and draft replies that you approve before they are sent.
+Use your [Seamless Messaging](https://seamless-messaging.eu) Inbox from Claude: list and search WhatsApp, Telegram, SMS, Instagram and Messenger conversations with the Inbox filters and your saved views, open the photos, documents and voice notes customers send, see the calls in a conversation (answered or missed, and how long), see where an Instagram or Messenger conversation came from (ad, link, comment, conversation starter) and the person's comments on your posts, read the Pipedrive context, reports and logs, see where you were mentioned or what was assigned to you, work through your team's queue and hand conversations to a team, block senders who should not reach your team, keep notes, labels and templates tidy (with template categories and files), set up automation rules such as away messages, follow-up sequences and business hours, start or stop a follow-up for a conversation, and draft replies, also to comments, that you approve before they are sent.
 
 ## What's inside
 
 | Part | What it does |
 |---|---|
 | MCP server | Connects Claude to `https://seamless-messaging.eu/mcp` with OAuth. You sign in with your Seamless account and choose which workspaces Claude may use. |
-| `messaging-basics` skill | Rules Claude follows: workspace and sender selection, the Instagram and Messenger reply rules, and draft → show → confirm → send. |
+| `messaging-basics` skill | Rules Claude follows: workspace and sender selection, the Instagram and Messenger reply rules, comment replies, template buttons and account profile settings, and draft → show → confirm → send. |
 | `reply-to-customer` skill | Finds the conversation, reads history and CRM context, and drafts a reply in the customer's language. |
 | `customer-brief` skill | Read-only summary of a customer before a call: deal, recent messages, open items, next step. |
-| `automation-rules` skill | For owners and admins: reads, creates and changes automation rules (follow-up sequences and conditions on message, contact, conversation, time and Pipedrive fields included) and business hours, always previewed and confirmed; new rules start switched off. Any member can start or stop a follow-up sequence in a conversation they work on, also previewed and confirmed. |
+| `automation-rules` skill | For owners and admins: reads, creates and changes automation rules (follow-up sequences, wait for a reply, questions with choices or a phone number, automatic replies to comments on Instagram and Facebook posts, and conditions on message, contact, conversation, time and Pipedrive fields included) and business hours, always previewed and confirmed; new rules start switched off. Any member can start or stop a follow-up sequence in a conversation they work on, also previewed and confirmed. |
 
 Supported channels: WhatsApp, Telegram, SMS (Twilio), Instagram and Facebook Messenger. CRM: Pipedrive.
 
@@ -54,6 +54,8 @@ On Instagram and Facebook Messenger you can only reply to people who wrote to yo
 - Some accounts may allow a person replying by hand in the app more time. That longer time never applies to replies sent through Claude.
 
 If the 24 hours have passed, Claude tells you before drafting, and a send that comes too late is refused and nothing is sent. The draft stays in the Inbox, and you can send it once the contact writes again.
+
+Claude can also reply to a comment on your posts, publicly under the comment or privately (one message per comment, within 7 days). It shows you the comment and the exact reply first and sends only after you confirm. Owners and admins who allowed workspace administration can change an account's conversation starters, menu and comment settings, also previewed and confirmed.
 
 ## Security and privacy
 
