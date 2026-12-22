@@ -1,6 +1,6 @@
 ---
 name: messaging-basics
-description: Rules for working with Seamless Messaging tools (WhatsApp, Telegram, SMS, Instagram, Messenger and Pipedrive context). Use whenever the user asks to look up, read, search, draft, edit, schedule or send a customer message, reply on Instagram or Messenger, see where an Instagram or Messenger conversation came from (ad, link, comment, conversation starter), read or reply to a comment on the business's posts, open a photo, document or voice note a client sent, check calls in a conversation, attach a file to a message, check reports, logs, the team or connected accounts, add notes or labels, manage templates, the knowledge base or webhooks, check who said what to a client, check where they were mentioned or what was assigned to them, change their own notification choices, list their WhatsApp or Telegram groups, or pick which number or account to send from.
+description: Rules for working with Seamless Messaging tools (WhatsApp, Telegram, SMS, Instagram, Messenger and Pipedrive context). Use whenever the user asks to look up, read, search, draft, edit, schedule or send a customer message, reply on Instagram or Messenger, see where an Instagram or Messenger conversation came from (ad, link, comment, conversation starter), read or reply to a comment on the business's posts, open a photo, document or voice note a client sent, check calls in a conversation, attach a file to a message, check reports, logs, the team or connected accounts, link a conversation to a Pipedrive person or create a person or deal for it, add notes or labels, manage templates, the knowledge base or webhooks, check who said what to a client, check where they were mentioned or what was assigned to them, change their own notification choices, list their WhatsApp or Telegram groups, or pick which number or account to send from.
 ---
 
 # Working with Seamless Messaging
@@ -47,6 +47,17 @@ Seamless Messaging connects a team's WhatsApp, Telegram, SMS (Twilio), Instagram
 ## Notes, labels, templates and knowledge base
 
 - `add_internal_note` writes a team-only note; customers never see it. `add_crm_note` writes a note in Pipedrive.
+
+## Linking a conversation to the CRM
+
+These tools appear only in workspaces that offer them; if they are not in your tool list, linking happens in the app.
+- `search_crm_contacts` with `query` (a name, phone or email, at least 2 characters) finds Pipedrive people: `people[]` with `personId`, `name`, `phone`, `organization`. It changes nothing.
+- `link_crm_contact` links one conversation (`conversationKey`) to an existing person (`personId`, a number or string from `search_crm_contacts` or `get_crm_context`).
+- `create_crm_contact` creates a person (`name` required, `phone` and `email` optional; without `phone` the number shared in the chat is used) and links the conversation to it.
+- `create_crm_deal` creates a deal, or a lead where the workspace creates leads, for the person already linked to the conversation (`title` optional). Link the conversation first.
+- All three are two-step: the first call changes nothing and returns a `preview` and a `confirmationToken`. Show the preview, and only after the user explicitly confirms, call the same tool again with the same arguments and `confirmationToken`.
+- Before creating a person, search first and offer an existing match. Conversation history imported from Instagram, Messenger or WhatsApp is never written to the CRM; messages after the link are logged by the workspace's normal rules.
+- Errors you may see: `already_linked`, `not_linked` (link first), `person_not_found`, `confirmation_used` or `confirmation_mismatch` (start again without `confirmationToken`), `tool_not_available` (not offered in this workspace yet).
 - `add_conversation_label` (by `labelId` or a new `label` name), `remove_conversation_label`, `set_conversation_status` (`open`/`closed`), `assign_conversation` (members can only take a conversation themselves). Owners and admins can also pass `teamId` (from `list_teams`, `null` removes the team; the person stays) and `pickNext: true` (assigns the team's next member in turn who can see the conversation); a person outside the team may still be assigned.
 - Templates: `list_templates`, `render_template` (fills the merge fields for a conversation, then use the text in `create_draft`), `create_template`, `update_template`, `delete_template`.
 - `list_templates` returns each template's optional `category`, whether the member pinned it (`pinned`) and when they last used it (`lastUsedAt`), in the order the app shows: pinned, recently used, then A to Z. Suggest the pinned and recent ones first when the user asks for "my usual" template.

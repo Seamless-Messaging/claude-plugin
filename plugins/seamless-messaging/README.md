@@ -14,7 +14,7 @@ Then run `/mcp`, choose `seamless-messaging`, select **Authenticate** and sign i
 ## What it includes
 
 - **Seamless Messaging MCP server** (`https://seamless-messaging.eu/mcp`). You sign in with your Seamless Messaging account (OAuth with PKCE) and choose which workspaces Claude may use. Claude sees only those workspaces and only the conversations your role allows in the Inbox.
-- **`messaging-basics` skill**: how Claude picks the workspace and the sending number, the Instagram and Messenger reply rules, comment replies, template buttons and account profile settings, and the draft, review, confirm, send flow.
+- **`messaging-basics` skill**: how Claude picks the workspace and the sending number, the Instagram and Messenger reply rules, comment replies, template buttons and account profile settings, linking a conversation to a Pipedrive person or creating a person or deal for it (each previewed and confirmed), and the draft, review, confirm, send flow.
 - **`reply-to-customer` skill**: finds the conversation, reads the history and CRM context, and drafts a reply in the customer's language.
 - **`customer-brief` skill**: a read-only summary of a customer before a call, with the deal, recent messages, open items and a suggested next step.
 - **`automation-rules` skill** (owners and admins): read, create, change, switch on or off and delete automation rules (away message, welcome, round robin, keyword to label, follow-up sequences, wait for a reply, ask a question with choices or a phone number, automatic replies to comments on your posts) and edit business hours. Every change is previewed and confirmed, and new rules start switched off. Any member can start or stop a follow-up sequence for a conversation, also previewed and confirmed.
