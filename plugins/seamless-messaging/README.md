@@ -1,6 +1,6 @@
 # Seamless Messaging
 
-Work with your [Seamless Messaging](https://seamless-messaging.eu) team inbox from Claude. Search WhatsApp, Telegram, SMS, Instagram and Messenger conversations, see the calls in a customer's history, open the photos, documents and voice notes customers send, read the Pipedrive context of a customer (with direct links to the person, organisation and deal), see where an Instagram or Messenger conversation came from and the person's comments on your posts, and prepare replies (also to comments) that you review before anything is sent.
+Work with your [Seamless Messaging](https://seamless-messaging.eu) Inbox from Claude. Search WhatsApp, Telegram, SMS, Instagram and Messenger conversations, see the calls in a customer's history, open the photos, documents and voice notes customers send, read the Pipedrive context of a customer (with direct links to the person, organisation and deal), see where an Instagram or Messenger conversation came from and the person's comments on your posts, and prepare replies (also to comments) that you review before anything is sent.
 
 ## Install in Claude Code
 
@@ -41,7 +41,7 @@ The plugin contains only instructions and the server address. It runs no local c
 
 ## Requirements
 
-A Seamless Messaging account with access to at least one workspace. Supported channels: WhatsApp, Telegram, SMS (Twilio), Instagram and Facebook Messenger; CRM: Pipedrive. Calls made or received in the app can be read in a conversation's history; Claude cannot place calls.
+A Seamless Messaging account with access to at least one workspace on the Shared Inbox plan (or Business). Starter workspaces do not include the Claude and ChatGPT connection. Supported channels: WhatsApp, Telegram, SMS (Twilio), Instagram and Facebook Messenger; CRM: Pipedrive. Calls made or received in the app can be read in a conversation's history; Claude cannot place calls.
 
 ## Documentation and support
 

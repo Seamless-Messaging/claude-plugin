@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "seamless-messaging",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "Search conversations, read CRM context and calls, and draft or send WhatsApp, Telegram, SMS, Instagram and Messenger messages from your Seamless Messaging workspaces.",
   "author": {
     "name": "Seamless Automation",
