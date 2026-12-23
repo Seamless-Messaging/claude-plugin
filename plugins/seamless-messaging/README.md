@@ -41,7 +41,7 @@ The plugin contains only instructions and the server address. It runs no local c
 
 ## Requirements
 
-A Seamless Messaging account with access to at least one workspace on the Shared Inbox plan (or Business). Starter workspaces do not include the Claude and ChatGPT connection. Supported channels: WhatsApp, Telegram, SMS (Twilio), Instagram and Facebook Messenger; CRM: Pipedrive. Calls made or received in the app can be read in a conversation's history; Claude cannot place calls.
+A Seamless Messaging account with access to at least one workspace (Starter, Shared Inbox or Business). On Starter, the tools for teams, assignment, saved Inbox views, internal notes and team notifications are not available. Supported channels: WhatsApp, Telegram, SMS (Twilio), Instagram and Facebook Messenger; CRM: Pipedrive. Calls made or received in the app can be read in a conversation's history; Claude cannot place calls.
 
 ## Documentation and support
 

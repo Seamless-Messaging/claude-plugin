@@ -68,7 +68,7 @@ Privacy policy: https://seamless-messaging.eu/en/legal/privacy
 
 ## Requirements
 
-- A Seamless Messaging account with access to at least one workspace on the Shared Inbox plan (or Business). Starter workspaces do not include the Claude and ChatGPT connection.
+- A Seamless Messaging account with access to at least one workspace (Starter, Shared Inbox or Business). On Starter, the tools for teams, assignment, saved Inbox views, internal notes and team notifications are not available.
 - Claude Code, or a Claude plan that supports custom connectors.
 
 ## Support
