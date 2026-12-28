@@ -29,7 +29,7 @@ Run these in Claude Code:
 /plugin install seamless-messaging@seamless-messaging
 ```
 
-Then run `/mcp`, choose `seamless-messaging` and select **Authenticate**. A browser window opens. Sign in to Seamless Messaging and select the workspaces Claude may use.
+Then run `/mcp`, choose `seamless-messaging` and select **Authenticate**. A browser window opens. Sign in to Seamless Messaging, check the address access is sent to (`localhost`, this device) and select the workspaces Claude may use.
 
 ### Claude apps (web, desktop, mobile)
 
@@ -62,7 +62,8 @@ Claude can also reply to a comment on your posts, publicly under the comment or 
 - Sign-in uses OAuth 2.1 with PKCE. Claude never sees your password, API keys or channel credentials.
 - Claude sees only the workspaces you select and the conversations your role allows in the Inbox.
 - Read access (`mcp:read`) and draft/send access (`mcp:write`) are separate scopes.
-- You can remove access at any time by disconnecting the connector in Claude.
+- The approval page shows the app's name and the address access is sent to. Approve only a connection you started yourself.
+- You can remove access at any time by disconnecting the connector in Claude. Changing or resetting your Seamless Messaging password also ends it; connect again to continue.
 
 Privacy policy: https://seamless-messaging.eu/en/legal/privacy
 

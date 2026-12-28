@@ -9,7 +9,7 @@ Work with your [Seamless Messaging](https://seamless-messaging.eu) Inbox from Cl
 /plugin install seamless-messaging@seamless-messaging
 ```
 
-Then run `/mcp`, choose `seamless-messaging`, select **Authenticate** and sign in.
+Then run `/mcp`, choose `seamless-messaging`, select **Authenticate** and sign in. After you change or reset your Seamless Messaging password, authenticate again.
 
 ## What it includes
 
