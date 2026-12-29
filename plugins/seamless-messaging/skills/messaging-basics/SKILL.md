@@ -72,7 +72,7 @@ These tools appear only in workspaces that offer them; if they are not in your t
 ## Your mentions, assignments and notification choices
 
 - `list_my_notifications`: the signed-in member's unread mentions (a teammate mentioned them in an internal note) and assignments, newest first, with `conversationKey` and, for a mention, `noteId`. Open one with `get_conversation`. `enabled: false` means the workspace does not use team notifications (yet).
-- `get_notification_preferences` and `update_notification_preferences`: the member's own choices, `mentions` and `assignments`, each with `push` (device notifications) and `inbox` (the count in the Inbox). Pass only what changes, e.g. `{"mentions": {"push": false}}`. These change only the user's own settings; nobody else's can be changed.
+- `get_notification_preferences` and `update_notification_preferences`: the member's own choices, `mentions`, `assignments` and `connectionProblems` (a number or account they use was disconnected), each with `push` (device notifications) and `inbox` (in the app: the count in the Inbox, for `connectionProblems` the line above it). A workspace that does not return `connectionProblems` does not support it yet. Pass only what changes, e.g. `{"mentions": {"push": false}}`. These change only the user's own settings; nobody else's can be changed.
 
 ## Workspace administration (owners and admins)
 
