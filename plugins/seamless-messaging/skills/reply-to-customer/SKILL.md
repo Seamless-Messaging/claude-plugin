@@ -21,7 +21,7 @@ Follow the rules in the `messaging-basics` skill, especially the draft-confirm-s
    - On Instagram and Messenger, `origin` says what started the conversation (an ad, a link, a comment, a conversation starter) and `comments` lists the person's comments on your posts; use them to understand what the person is asking about.
 3. **Work out what needs answering.** Summarise the customer's last message(s) in one or two lines, plus anything still open (questions not answered, promised follow-ups).
 4. **Write the reply.**
-   - Use the customer's language and the tone of the thread.
+   - Use the customer's language and the tone of the thread. Take the language from their written messages, not from a voice note's transcript, which can be a translation. If they only sent voice notes, ask the user which language to use.
    - Use what the user asked you to say. Fill in facts only from the conversation or CRM.
    - Ask the user rather than inventing a missing fact: a price, a date, an availability, a status.
 5. **Instagram and Messenger: check the 24 hours.** On these channels you can only reply, and only within 24 hours of the contact's last message (see `messaging-basics`). If the contact last wrote more than 24 hours ago, tell the user first that the reply cannot be sent until the contact writes again; offer to leave it as a draft in the Inbox. If `send_draft` later fails for this reason, say so plainly and do not retry.

@@ -16,6 +16,8 @@ Supported channels: WhatsApp, Telegram, SMS (Twilio), Instagram and Facebook Mes
 
 Calls: in workspaces that use calling, Claude can read the calls in a customer's history (answered or missed, duration, and a recording link when one is stored). Placing and answering calls happens in the app; Claude cannot make calls.
 
+Voice notes: where voice messages are transcribed, Claude reads and searches them in your Seamless Messaging app language. The first time one is read in a new language, a conversation can still show it in the language spoken. Owners and admins can have the text sent to their own system by webhook (event `message.transcribed`), previewed and confirmed, and turned on in the app.
+
 ## Install
 
 Full step-by-step guide: [Connect Claude](https://seamless-messaging.eu/docs/en/claude) ([en español](https://seamless-messaging.eu/docs/es/claude)).

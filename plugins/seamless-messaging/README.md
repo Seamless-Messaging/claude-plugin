@@ -19,6 +19,12 @@ Then run `/mcp`, choose `seamless-messaging`, select **Authenticate** and sign i
 - **`customer-brief` skill**: a read-only summary of a customer before a call, with the deal, recent messages, open items and a suggested next step.
 - **`automation-rules` skill** (owners and admins): read, create, change, switch on or off and delete automation rules (away message, welcome, round robin, keyword to label, follow-up sequences, wait for a reply, ask a question with choices or a phone number, automatic replies to comments on your posts) and edit business hours. Every change is previewed and confirmed, and new rules start switched off. Any member can start or stop a follow-up sequence for a conversation, also previewed and confirmed.
 
+## Voice notes
+
+If your workspace transcribes voice messages, Claude reads and searches them in your Seamless Messaging app language. The first time a voice note is read in a new language, a conversation can still show it in the language spoken; opening that voice note waits a few seconds for the translation.
+
+Owners and admins who allowed workspace administration can also have Claude set up a webhook that sends the text of voice messages once it is ready (event `message.transcribed`). The change is previewed and confirmed, and a new webhook starts paused until you turn it on in the app.
+
 ## How sending works
 
 Claude never sends on its own. It creates a draft, which also appears in your team's Inbox, shows you the recipient, channel, sending number and text (and the follow-up sequence, if you asked for one), and sends only after you approve that exact text. Editing a draft invalidates earlier approvals.
