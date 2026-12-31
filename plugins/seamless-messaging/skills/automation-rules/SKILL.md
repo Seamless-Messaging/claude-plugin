@@ -130,7 +130,7 @@ A sequence stops, and the run log says why, when: the contact replies (`contact_
 ## Safety rules the user should know
 
 - An automated message only goes into a conversation that already exists: the contact wrote or called, or one of your own messages was sent by a person, a bulk send, a scheduled message or an API key. A rule never starts a conversation.
-- Follow-up sequences stop as soon as the contact replies. Their messages count toward the identical-text limits (20 new recipients an hour and 50 a day for the same content); automated replies do not.
+- Follow-up sequences stop as soon as the contact replies. Their messages count toward the identical-text limits (20 new recipients an hour and 200 a day for the same content); automated replies do not.
 - At most 5 automated messages per conversation in 24 hours across all rules, and at most 500 automated replies per hour in the workspace (owners and admins get a notice in the app when that is reached).
 - Messages sent by automation, the API or bulk sends never start a rule, so rules cannot answer each other.
 - The opt-out list and the block list apply. Automated replies count toward the workspace's monthly API allowance.
